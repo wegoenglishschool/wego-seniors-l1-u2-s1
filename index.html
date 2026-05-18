@@ -1,0 +1,1167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WE GO &middot; Seniors &middot; L1 U2 &middot; Session 1</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Barlow:wght@400;600;700;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#05046A;--yellow:#F1C405;--blue:#0057FF;--purple:#7B2FBE;--green:#00C853;--orange:#FF6B35;--teal:#00BCD4;--pink:#E91E8C;--red:#E53935;}
+*{margin:0;padding:0;box-sizing:border-box;}
+html,body{width:100%;height:100%;overflow:hidden;background:var(--navy);font-family:'Barlow',sans-serif;}
+
+/* NAV */
+.nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(5,4,106,0.97);backdrop-filter:blur(8px);display:flex;align-items:center;gap:6px;padding:8px 12px;border-bottom:2px solid rgba(241,196,5,0.3);}
+.nav-arrow{background:rgba(255,255,255,0.1);border:none;color:white;width:30px;height:30px;border-radius:50%;cursor:pointer;font-size:14px;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:background 0.2s;}
+.nav-arrow:hover{background:rgba(255,255,255,0.25);}
+.nav-pills{display:flex;gap:5px;flex-wrap:nowrap;overflow-x:auto;flex:1;}
+.nav-pill{background:rgba(255,255,255,0.08);border:1.5px solid rgba(255,255,255,0.15);color:rgba(255,255,255,0.7);padding:5px 12px;border-radius:20px;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap;transition:all 0.2s;font-family:'Barlow',sans-serif;}
+.nav-pill:hover{background:rgba(255,255,255,0.18);color:white;}
+.nav-pill.active{background:var(--yellow);color:var(--navy);border-color:var(--yellow);}
+.nav-counter{font-size:12px;font-weight:700;color:rgba(255,255,255,0.5);white-space:nowrap;flex-shrink:0;}
+
+/* SLIDES */
+.slides-wrap{width:100%;height:100%;}
+.slide{display:none;width:100%;height:100%;flex-direction:column;overflow:hidden;}
+.slide.active{display:flex;}
+#slide-0{padding:0;}
+
+/* COVER */
+.cover-hero{flex:1;min-height:0;background-image:url('https://files.manuscdn.com/user_upload_by_module/session_file/310519663634713668/gvQJNQOSbTKIWsDt.webp');background-size:cover;background-position:center;position:relative;}
+.cover-overlay{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(5,4,106,0.25) 0%,rgba(5,4,106,0.0) 40%,rgba(5,4,106,0.35) 100%);}
+.cover-meta{position:absolute;top:20px;left:24px;display:flex;flex-direction:column;gap:2px;max-width:75%;}
+.cover-tag{font-family:'Space Mono',monospace;font-size:12px;color:rgba(255,255,255,0.85);letter-spacing:2px;text-transform:uppercase;margin-bottom:4px;}
+.cover-title{font-family:'Playfair Display',serif;font-size:48px;font-weight:900;color:white;line-height:1.0;text-shadow:0 2px 16px rgba(0,0,0,0.45);}
+.cover-title .unit-num{color:white;}
+.cover-title .unit-name{color:var(--yellow);display:block;}
+.cover-session{font-size:18px;font-weight:700;color:white;margin-top:10px;letter-spacing:0.3px;}
+.cover-session span{color:rgba(255,255,255,0.65);font-weight:400;}
+.cover-topics{font-family:'Space Mono',monospace;font-size:11px;color:var(--yellow);letter-spacing:1.5px;margin-top:6px;opacity:0.9;}
+.cover-buttons{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(2,1fr);gap:6px;padding:8px;background:rgba(5,4,106,0.95);border-top:2px solid rgba(241,196,5,0.25);}
+.cover-btn{border:none;border-radius:14px;padding:14px 8px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;transition:transform 0.15s,opacity 0.15s;}
+.cover-btn:hover{transform:scale(1.04);opacity:0.9;}
+.cover-btn-name{font-size:13px;font-weight:900;color:white;text-align:center;line-height:1.2;}
+.cover-btn-sub{font-size:10px;font-weight:600;color:rgba(255,255,255,0.8);text-align:center;line-height:1.2;}
+
+/* SECTION HEADER */
+.section-header{display:flex;align-items:center;gap:10px;padding:10px 16px;flex-shrink:0;border-bottom:2px solid rgba(255,255,255,0.08);}
+.sh-badge{font-family:'Space Mono',monospace;font-size:10px;font-weight:700;padding:4px 10px;border-radius:20px;text-transform:uppercase;letter-spacing:1px;white-space:nowrap;}
+.sh-title{font-family:'Playfair Display',serif;font-size:20px;font-weight:700;color:white;flex:1;}
+.sh-right{display:flex;align-items:center;gap:10px;margin-left:auto;}
+.sh-book{font-family:'Space Mono',monospace;font-size:11px;color:rgba(255,255,255,0.5);white-space:nowrap;}
+.sh-counter{font-size:11px;font-weight:700;color:rgba(255,255,255,0.4);white-space:nowrap;}
+.slide-content{flex:1;min-height:0;display:flex;flex-direction:column;padding:14px 16px;gap:12px;overflow:hidden;}
+
+/* ===== WARM-UP: TWO TRUTHS AND A LIE ===== */
+.warmup-layout{flex:1;display:flex;gap:16px;min-height:0;}
+.warmup-celeb-panel{flex:0 0 280px;display:flex;flex-direction:column;gap:10px;align-items:center;}
+.warmup-celeb-img{width:100%;flex:1;min-height:0;border-radius:20px;object-fit:cover;object-position:top;border:3px solid rgba(255,255,255,0.2);box-shadow:0 8px 32px rgba(0,0,0,0.5);filter:none;}
+.warmup-celeb-name{font-family:'Playfair Display',serif;font-size:22px;font-weight:700;color:white;text-align:center;}
+.warmup-celeb-nav{display:flex;gap:8px;margin-top:4px;}
+.warmup-nav-btn{background:rgba(255,255,255,0.1);border:1.5px solid rgba(255,255,255,0.2);color:white;border-radius:10px;padding:7px 16px;font-size:13px;font-weight:700;cursor:pointer;font-family:'Barlow',sans-serif;transition:background 0.2s;}
+.warmup-nav-btn:hover{background:rgba(255,255,255,0.22);}
+.warmup-nav-btn.primary{background:var(--yellow);color:var(--navy);border-color:var(--yellow);}
+.warmup-facts-panel{flex:1;display:flex;flex-direction:column;gap:10px;justify-content:flex-start;padding-top:4px;}
+/* CORRECCIÓN 4: response model más grande, amarillo menos bold */
+.warmup-model{background:rgba(241,196,5,0.1);border:1.5px solid rgba(241,196,5,0.3);border-radius:12px;padding:11px 16px;font-size:16px;font-weight:600;color:rgba(255,255,255,0.85);}
+.warmup-model span{color:var(--yellow);font-weight:600;}
+.warmup-fact{border-radius:14px;padding:14px 18px;display:flex;align-items:center;gap:14px;cursor:pointer;transition:all 0.25s;border:2px solid rgba(255,255,255,0.1);background:rgba(255,255,255,0.06);}
+.warmup-fact:hover{background:rgba(255,255,255,0.1);border-color:rgba(255,255,255,0.25);}
+.warmup-fact.is-lie{background:rgba(229,57,53,0.18);border-color:var(--red);}
+.warmup-fact.is-truth{background:rgba(0,200,83,0.12);border-color:var(--green);}
+.warmup-fact-num{width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,0.12);color:white;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:900;flex-shrink:0;}
+.warmup-fact.is-lie .warmup-fact-num{background:var(--red);}
+.warmup-fact.is-truth .warmup-fact-num{background:var(--green);}
+.warmup-fact-text{font-size:20px;font-weight:400;color:white;line-height:1.4;}
+.warmup-fact-badge{margin-left:auto;font-size:12px;font-weight:900;padding:4px 10px;border-radius:20px;display:none;white-space:nowrap;}
+.warmup-fact.is-lie .warmup-fact-badge{display:block;background:var(--red);color:white;}
+.warmup-fact.is-truth .warmup-fact-badge{display:block;background:var(--green);color:white;}
+.warmup-celeb-counter{font-family:'Space Mono',monospace;font-size:11px;color:rgba(255,255,255,0.45);text-align:center;}
+
+/* ===== VOCABULARY PRESENTATION ===== */
+.vocab-grid{flex:1;display:grid;gap:12px;min-height:0;}
+.vocab-grid-5{grid-template-columns:repeat(5,1fr);}
+.vocab-grid-4{grid-template-columns:repeat(4,1fr);}
+.vocab-card{border-radius:16px;overflow:hidden;display:flex;flex-direction:column;border:2px solid rgba(255,255,255,0.1);background:rgba(255,255,255,0.05);}
+.vocab-card-img{flex:1;min-height:0;background-size:cover;background-position:center;}
+.vocab-card-body{padding:10px 12px;background:rgba(5,4,106,0.85);display:flex;flex-direction:column;gap:3px;}
+.vocab-word{font-family:'Playfair Display',serif;font-size:18px;font-weight:700;color:white;}
+.vocab-example{font-size:12px;font-weight:400;color:rgba(255,255,255,0.7);line-height:1.4;font-style:italic;}
+
+/* ===== VOCAB PAGE NAVIGATION ===== */
+.vocab-page{flex:1;min-height:0;display:flex;flex-direction:column;gap:10px;}
+.vocab-nav-row{display:flex;justify-content:flex-end;flex-shrink:0;padding-top:4px;}
+.vocab-nav-btn{background:var(--blue);border:none;color:white;border-radius:12px;padding:8px 20px;font-size:13px;font-weight:700;cursor:pointer;font-family:'Barlow',sans-serif;transition:background 0.2s;}
+.vocab-nav-btn:hover{background:#0040cc;}
+.vocab-nav-btn.secondary{background:rgba(255,255,255,0.1);border:1.5px solid rgba(255,255,255,0.2);}
+.vocab-nav-btn.secondary:hover{background:rgba(255,255,255,0.2);}
+.vocab-page-indicator{font-family:'Space Mono',monospace;font-size:11px;color:var(--yellow);padding:3px 10px;border-radius:10px;background:rgba(241,196,5,0.12);border:1px solid rgba(241,196,5,0.3);white-space:nowrap;}
+
+/* ===== VOCABULARY PRACTICE: DESCRIBE MY PERSON ===== */
+.scenario-layout{flex:1;display:flex;gap:16px;min-height:0;}
+.scenario-img-wrap{flex:0 0 280px;display:flex;flex-direction:column;gap:10px;align-items:center;justify-content:center;}
+.scenario-img{width:260px;height:200px;border-radius:16px;object-fit:cover;border:2px solid rgba(255,255,255,0.15);box-shadow:0 6px 24px rgba(0,0,0,0.4);}
+.scenario-nav-row{display:flex;gap:8px;}
+.scenario-right{flex:1;display:flex;flex-direction:column;gap:12px;justify-content:center;}
+.scenario-counter-badge{font-family:'Space Mono',monospace;font-size:11px;color:rgba(255,255,255,0.45);text-align:center;}
+.scenario-situation{background:rgba(255,255,255,0.07);border-radius:14px;padding:14px 18px;}
+.scenario-situation-label{font-size:11px;font-weight:700;color:rgba(255,255,255,0.45);text-transform:uppercase;letter-spacing:1px;margin-bottom:6px;}
+.scenario-situation-text{font-size:22px;font-weight:400;color:white;line-height:1.4;font-style:italic;}
+.scenario-part2{color:var(--yellow);margin-top:4px;}
+.scenario-options{display:flex;flex-direction:column;gap:8px;}
+.scenario-option{border-radius:12px;padding:12px 16px;display:flex;align-items:center;gap:12px;cursor:pointer;transition:all 0.2s;border:2px solid rgba(255,255,255,0.1);background:rgba(255,255,255,0.06);}
+.scenario-option:hover{background:rgba(255,255,255,0.12);border-color:rgba(255,255,255,0.25);}
+.scenario-option.correct{background:rgba(0,200,83,0.85);border-color:var(--green);}
+.scenario-option.correct .scenario-option-text{color:white;font-weight:600;}
+.scenario-option-letter{width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,0.12);color:white;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:900;flex-shrink:0;}
+.scenario-option.correct .scenario-option-letter{background:rgba(255,255,255,0.3);}
+.scenario-option-text{font-size:17px;font-weight:400;color:white;}
+/* CORRECCIÓN 4: response model más grande, amarillo menos bold */
+.scenario-model{background:rgba(241,196,5,0.1);border:1.5px solid rgba(241,196,5,0.3);border-radius:10px;padding:11px 14px;font-size:15px;font-weight:600;color:rgba(255,255,255,0.8);}
+.scenario-model span{color:var(--yellow);font-weight:600;}
+
+/* ===== GRAMMAR PRESENTATION: POSSESSIVE ADJECTIVES ===== */
+.grammar-pres-layout{flex:1;display:flex;flex-direction:column;gap:12px;min-height:0;}
+.grammar-left-col{display:flex;flex-direction:column;flex:1;min-height:0;gap:12px;}
+.grammar-right-col{display:none;}
+/* Grammar Grid — posicionamiento exacto de columnas */
+.grammar-grid{flex:1;min-height:0;display:grid;grid-template-columns:14% 8% 18% 8% 52%;grid-template-rows:auto repeat(7,1fr);border-radius:16px;overflow:hidden;border:2px solid rgba(255,255,255,0.1);}
+.gg-header{padding:10px 20px;font-family:'Space Mono',monospace;font-size:11px;font-weight:700;color:var(--yellow);text-transform:uppercase;letter-spacing:1px;background:rgba(241,196,5,0.15);border-bottom:2px solid rgba(241,196,5,0.3);display:flex;align-items:center;}
+.gg-header.gg-col-possessive{justify-content:center;}
+.gg-header.gg-col-pronoun{justify-content:center;}
+.gg-header.gg-col-example{justify-content:flex-start;padding-left:80px;}
+.gg-cell{display:flex;align-items:center;padding:0 20px;border-bottom:1px solid rgba(255,255,255,0.06);background:transparent;}
+.gg-cell.gg-col-pronoun{font-weight:700;color:var(--teal);font-size:20px;justify-content:center;padding:0;}
+.gg-cell.gg-col-arrow{color:rgba(255,255,255,0.35);font-size:20px;justify-content:center;padding:0;}
+.gg-header.gg-col-arrow{justify-content:center;}
+.gg-cell.gg-col-possessive{font-weight:900;color:var(--yellow);font-size:22px;justify-content:center;}
+.gg-cell.gg-col-example{font-weight:400;color:rgba(255,255,255,0.88);font-style:italic;font-size:21px;padding-left:30px;justify-content:flex-start;}
+.grammar-deco-img{width:100%;max-height:120px;object-fit:cover;object-position:center 30%;border-radius:14px;border:2px solid rgba(255,255,255,0.1);box-shadow:0 4px 20px rgba(0,0,0,0.35);}
+.grammar-table-wrap{flex:1;min-height:0;display:flex;flex-direction:column;gap:0;border-radius:16px;overflow:hidden;border:2px solid rgba(255,255,255,0.1);}
+.grammar-table-head{display:grid;grid-template-columns:1fr 1fr 2.5fr;background:rgba(241,196,5,0.15);border-bottom:2px solid rgba(241,196,5,0.3);}
+.grammar-table-head div{padding:10px 16px;font-family:'Space Mono',monospace;font-size:11px;font-weight:700;color:var(--yellow);text-transform:uppercase;letter-spacing:1px;}
+.grammar-row{display:contents;}
+.grammar-row > div{border-bottom:1px solid rgba(255,255,255,0.06);background:transparent;transition:background 0.2s;}
+.grammar-row:last-child > div{border-bottom:none;}
+/* Tabla real de Grammar */
+.grammar-real-table{width:100%;height:100%;border-collapse:collapse;border-radius:16px;overflow:hidden;border:2px solid rgba(255,255,255,0.1);table-layout:fixed;}
+.grammar-real-table thead tr th:first-child,.grammar-real-table tbody td:first-child{padding-left:60px;}
+.grammar-real-table thead tr th:nth-child(3),.grammar-real-table tbody td:nth-child(3){padding-left:40px;padding-right:40px;}
+.grammar-real-table thead tr th{padding:10px 20px;font-family:'Space Mono',monospace;font-size:11px;font-weight:700;color:var(--yellow);text-transform:uppercase;letter-spacing:1px;background:rgba(241,196,5,0.15);border-bottom:2px solid rgba(241,196,5,0.3);text-align:left;}
+.grammar-real-table tbody tr{border-bottom:1px solid rgba(255,255,255,0.06);}
+.grammar-real-table tbody tr:last-child{border-bottom:none;}
+.grammar-real-table tbody td{padding:0 20px;vertical-align:middle;}
+.grammar-real-table th:nth-child(1),.grammar-real-table td:nth-child(1){width:10%;text-align:left;}
+.grammar-real-table th:nth-child(2),.grammar-real-table td:nth-child(2){width:3%;text-align:center;padding:0;}
+.grammar-real-table th:nth-child(3),.grammar-real-table td:nth-child(3){width:14%;text-align:center;}
+.grammar-real-table th:nth-child(4),.grammar-real-table td:nth-child(4){width:3%;text-align:center;padding:0;}
+.grammar-real-table th:nth-child(5),.grammar-real-table td:nth-child(5){width:70%;}
+.col-arrow{color:rgba(255,255,255,0.4);font-size:22px;text-align:center;padding:0 4px!important;vertical-align:middle;}
+.grammar-img-th{width:200px;padding:0!important;overflow:hidden;border-left:2px solid rgba(255,255,255,0.08);}
+.grammar-side-img{width:100%;height:100%;object-fit:cover;object-position:center;display:block;}
+.grammar-row:last-child{border-bottom:none;}
+.grammar-row:hover{background:rgba(255,255,255,0.04);}
+.grammar-row div{padding:11px 16px;font-size:16px;color:white;display:flex;align-items:center;}
+.grammar-row .col-pronoun{font-weight:700;color:var(--teal);}
+.grammar-real-table .col-pronoun{font-weight:700;color:var(--teal);font-size:20px;}
+.grammar-real-table .col-possessive{font-weight:900;color:var(--yellow);font-size:22px;text-align:center;justify-content:center;}
+.grammar-real-table .col-example{font-weight:400;color:rgba(255,255,255,0.85);font-style:italic;font-size:22px;word-spacing:normal;letter-spacing:normal;}
+.grammar-real-table .col-example strong{font-weight:700;}
+.grammar-real-table tbody tr:hover td{background:rgba(255,255,255,0.04);}
+.grammar-row .col-possessive{font-weight:900;color:var(--yellow);font-size:18px;}
+/* CORRECCIÓN 5: ejemplos con espacios correctos entre palabras */
+.grammar-row .col-example{font-weight:400;color:rgba(255,255,255,0.85);font-style:italic;font-size:15px;word-spacing:normal;letter-spacing:normal;}
+.grammar-row .col-example strong{font-weight:700;}
+.grammar-verification{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;}
+.grammar-vq{background:rgba(0,87,255,0.12);border:1.5px solid rgba(0,87,255,0.35);border-radius:14px;padding:12px 16px;cursor:pointer;transition:background 0.2s;display:flex;flex-direction:column;gap:6px;}
+.grammar-vq:hover{background:rgba(0,87,255,0.22);}
+.grammar-vq-question{font-size:16px;font-weight:600;color:white;}
+.grammar-vq-question span{color:var(--yellow);}
+.grammar-vq-answer{font-size:15px;font-weight:400;color:var(--yellow);font-style:italic;display:none;border-top:1px solid rgba(255,255,255,0.1);padding-top:6px;margin-top:2px;}
+.grammar-vq-answer.visible{display:block;}
+
+/* ===== GRAMMAR PRACTICE: THE RELATIONSHIP BOARD — BLOCK 1 DRAG & DROP ===== */
+.rel-board-layout{flex:1;display:flex;flex-direction:column;gap:0;min-height:0;}
+.rel-block-page{flex:1;display:flex;flex-direction:column;gap:8px;min-height:0;display:none;}
+.rel-block-page.active{display:flex;}
+.rel-block{flex:1;display:flex;flex-direction:column;gap:8px;min-height:0;}
+.rel-block1-cols{flex:1;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(5,1fr);gap:8px 20px;min-height:0;}
+.rel-block-nav{display:flex;align-items:center;justify-content:space-between;flex-shrink:0;padding-top:4px;}
+.rel-block-nav-btn{background:rgba(255,255,255,0.1);color:white;border:1.5px solid rgba(255,255,255,0.2);border-radius:10px;padding:7px 18px;font-size:13px;font-weight:700;cursor:pointer;font-family:"Barlow",sans-serif;transition:opacity 0.2s;}
+.rel-block-nav-btn:hover{opacity:0.75;}
+.rel-block-nav-btn.primary{background:var(--yellow);color:var(--navy);border-color:var(--yellow);font-weight:900;}
+.rel-block-indicator{font-family:"Space Mono",monospace;font-size:11px;color:rgba(255,255,255,0.45);}
+.rel-block-header{display:flex;align-items:center;gap:10px;}
+.rel-block-badge{font-family:'Space Mono',monospace;font-size:10px;font-weight:700;padding:4px 12px;border-radius:20px;text-transform:uppercase;letter-spacing:1px;}
+.rel-block-title{font-size:14px;font-weight:700;color:rgba(255,255,255,0.8);}
+.rel-block-time{font-size:11px;color:rgba(255,255,255,0.4);margin-left:auto;font-family:'Space Mono',monospace;}
+/* CORRECCIÓN 4: model más grande */
+.rel-model{background:rgba(241,196,5,0.08);border:1.5px solid rgba(241,196,5,0.25);border-radius:10px;padding:8px 14px;font-size:14px;font-weight:600;color:rgba(255,255,255,0.75);}
+.rel-model span{color:var(--yellow);font-weight:600;}
+/* CORRECCIÓN 6: Drag & Drop tokens */
+.drag-tokens{display:flex;flex-wrap:wrap;gap:6px;padding:8px 12px;background:rgba(255,255,255,0.04);border-radius:10px;border:1.5px dashed rgba(255,255,255,0.15);min-height:40px;}
+.drag-token{background:var(--yellow);color:var(--navy);border-radius:8px;padding:5px 14px;font-size:14px;font-weight:700;cursor:grab;user-select:none;transition:transform 0.15s,opacity 0.15s;border:none;}
+.drag-token:active{cursor:grabbing;transform:scale(1.08);}
+.drag-token.used{opacity:0.3;cursor:default;pointer-events:none;}
+.rel-sentences{flex:1;display:flex;flex-direction:column;gap:5px;overflow-y:auto;}
+.rel-block1-cols .rel-sentence{min-height:0;display:flex;align-items:center;}
+.rel-sentence{background:rgba(255,255,255,0.06);border-radius:10px;padding:10px 14px;display:flex;align-items:center;gap:8px;border:1.5px solid rgba(255,255,255,0.08);transition:border-color 0.2s;}
+.rel-sentence.correct-answer{border-color:var(--green);background:rgba(0,200,83,0.1);}
+.rel-sentence.wrong-answer{border-color:var(--red);background:rgba(229,57,53,0.1);}
+.rel-sentence-num{font-family:'Space Mono',monospace;font-size:13px;color:rgba(255,255,255,0.4);flex-shrink:0;width:22px;}
+.rel-sentence-text{font-size:17px;font-weight:400;color:white;flex:1;line-height:1.4;display:flex;align-items:center;flex-wrap:wrap;gap:4px;}
+.drop-zone{display:inline-flex;align-items:center;justify-content:center;min-width:64px;height:28px;border-radius:6px;border:2px dashed rgba(241,196,5,0.5);background:rgba(241,196,5,0.06);padding:0 8px;font-size:14px;font-weight:700;color:var(--yellow);cursor:pointer;transition:all 0.2s;vertical-align:middle;}
+.drop-zone.drag-over{border-color:var(--yellow);background:rgba(241,196,5,0.18);}
+.drop-zone.filled{border-style:solid;border-color:var(--yellow);background:rgba(241,196,5,0.15);color:var(--navy);background:var(--yellow);}
+.drop-zone.correct{border-color:var(--green);background:rgba(0,200,83,0.2);color:var(--green);}
+.drop-zone.wrong{border-color:var(--red);background:rgba(229,57,53,0.15);color:var(--red);}
+.rel-check-btn{background:var(--green);color:#05046A;border:none;border-radius:10px;padding:7px 18px;font-size:13px;font-weight:900;cursor:pointer;font-family:'Barlow',sans-serif;transition:opacity 0.2s;align-self:flex-start;}
+.rel-check-btn:hover{opacity:0.85;}
+.rel-reset-btn{background:rgba(255,255,255,0.1);color:white;border:1.5px solid rgba(255,255,255,0.2);border-radius:10px;padding:7px 14px;font-size:13px;font-weight:700;cursor:pointer;font-family:'Barlow',sans-serif;transition:opacity 0.2s;}
+.rel-reset-btn:hover{opacity:0.75;}
+/* Block 2 — Roberto's World */
+.roberto-world{flex:1;position:relative;min-height:0;display:flex;align-items:center;justify-content:center;}
+.roberto-center{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:6px;z-index:2;}
+.roberto-img{width:80px;height:80px;border-radius:50%;object-fit:cover;border:3px solid var(--yellow);box-shadow:0 4px 16px rgba(0,0,0,0.5);}
+.roberto-label{font-size:13px;font-weight:900;color:var(--yellow);text-align:center;}
+.roberto-mini{position:absolute;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:default;}
+.roberto-mini-img{width:52px;height:52px;border-radius:10px;object-fit:cover;border:2px solid rgba(255,255,255,0.2);}
+.roberto-mini-num{position:absolute;top:-6px;left:-6px;background:var(--yellow);color:var(--navy);width:18px;height:18px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:900;}
+.roberto-mini-label{font-size:10px;font-weight:700;color:rgba(255,255,255,0.7);text-align:center;max-width:60px;line-height:1.2;}
+/* CORRECCIÓN 4: model más grande */
+.rel-model-block2{background:rgba(0,87,255,0.1);border:1.5px solid rgba(0,87,255,0.3);border-radius:10px;padding:8px 14px;font-size:14px;font-weight:600;color:rgba(255,255,255,0.75);}
+.rel-model-block2 span{color:var(--teal);font-weight:600;}
+.rel-divider{width:2px;background:rgba(255,255,255,0.08);flex-shrink:0;border-radius:2px;}
+
+/* ===== SPEAKING PRACTICE: MY CIRCLE ===== */
+.circle-layout{flex:1;display:flex;gap:16px;min-height:0;align-items:center;}
+.circle-diagram{flex:0 0 340px;position:relative;height:100%;display:flex;align-items:center;justify-content:center;}
+.circle-svg-wrap{position:relative;width:320px;height:320px;}
+.circle-center{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:6px;}
+.circle-silhouette{font-size:52px;line-height:1;}
+.circle-center-label{font-size:12px;font-weight:700;color:rgba(255,255,255,0.5);text-transform:uppercase;letter-spacing:1px;}
+.circle-node{position:absolute;display:flex;flex-direction:column;align-items:center;gap:4px;transform:translate(-50%,-50%);}
+.circle-node-dot{width:14px;height:14px;border-radius:50%;flex-shrink:0;}
+.circle-node-label{font-size:13px;font-weight:700;color:white;text-align:center;white-space:nowrap;background:rgba(5,4,106,0.8);padding:3px 8px;border-radius:8px;}
+.circle-right{flex:1;display:flex;flex-direction:column;gap:12px;justify-content:center;}
+.circle-models{display:flex;flex-direction:column;gap:10px;}
+.circle-model-card{border-radius:14px;padding:18px 20px;display:flex;flex-direction:column;gap:8px;}
+.circle-model-tag{font-family:'Space Mono',monospace;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px;}
+/* CORRECCIÓN 7: texto del modelo más grande */
+.circle-model-text{font-size:19px;font-weight:400;color:white;line-height:1.6;}
+.circle-model-text em{color:var(--yellow);font-style:normal;font-weight:600;}
+.circle-model-example{font-size:14px;font-weight:400;color:rgba(255,255,255,0.65);font-style:italic;line-height:1.4;}
+
+/* ===== MODAL IMAGEN AMPLIADA (Block 2) ===== */
+.img-modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.82);z-index:999;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity 0.25s;}
+.img-modal-overlay.open{opacity:1;pointer-events:all;}
+.img-modal-box{position:relative;max-width:480px;max-height:480px;border-radius:20px;overflow:hidden;box-shadow:0 16px 64px rgba(0,0,0,0.7);border:3px solid var(--yellow);}
+.img-modal-img{width:100%;height:100%;object-fit:cover;display:block;}
+.img-modal-label{position:absolute;bottom:0;left:0;right:0;background:rgba(5,4,106,0.88);padding:12px 16px;font-family:'Playfair Display',serif;font-size:22px;font-weight:700;color:white;text-align:center;}
+.img-modal-num{position:absolute;top:10px;left:12px;background:var(--yellow);color:var(--navy);width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:900;}
+.img-modal-close{position:absolute;top:10px;right:12px;background:rgba(255,255,255,0.15);border:none;color:white;width:30px;height:30px;border-radius:50%;font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;}
+.roberto-mini{cursor:pointer;}
+.roberto-mini:hover .roberto-mini-img{border-color:var(--yellow);transform:scale(1.08);transition:transform 0.15s;}
+
+/* ===== EXIT TICKET: MYSTERY BOX ===== */
+.mystery-layout{flex:1;display:flex;flex-direction:column;gap:14px;min-height:0;}
+.mystery-model{background:rgba(241,196,5,0.1);border:1.5px solid rgba(241,196,5,0.3);border-radius:12px;padding:12px 20px;display:flex;align-items:center;gap:12px;}
+.mystery-model-label{font-family:'Space Mono',monospace;font-size:11px;font-weight:700;color:var(--yellow);text-transform:uppercase;letter-spacing:1px;white-space:nowrap;}
+.mystery-model-text{font-size:17px;font-weight:400;color:white;font-style:italic;}
+/* CORRECCIÓN 4: model más grande */
+.mystery-model-text{font-size:16px;font-weight:600;color:white;line-height:1.6;}
+.mystery-model-text strong{color:var(--yellow);font-weight:600;}
+.mystery-model-example{font-size:13px;font-weight:400;color:rgba(255,255,255,0.6);font-style:italic;margin-top:4px;}
+.mystery-grid{flex:1;display:grid;grid-template-columns:repeat(5,1fr);grid-template-rows:repeat(2,1fr);gap:10px;min-height:0;}
+.mystery-box{border-radius:14px;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all 0.25s;border:2px solid rgba(255,255,255,0.15);background:rgba(255,255,255,0.07);position:relative;overflow:hidden;}
+.mystery-box:hover{transform:scale(1.04);background:rgba(255,255,255,0.13);}
+.mystery-box.opened{background:rgba(241,196,5,0.18);border-color:var(--yellow);}
+.mystery-box-num{font-family:'Space Mono',monospace;font-size:11px;font-weight:700;color:rgba(255,255,255,0.4);position:absolute;top:6px;left:8px;}
+.mystery-box-content{display:flex;flex-direction:column;align-items:center;gap:4px;}
+.mystery-box-icon{font-size:52px;font-family:'Playfair Display',serif;font-weight:700;color:rgba(255,255,255,0.85);transition:all 0.25s;line-height:1;}
+.mystery-box.opened .mystery-box-icon{display:none;}
+.mystery-box-name{font-size:18px;font-weight:700;color:var(--yellow);display:none;text-align:center;padding:0 6px;}
+.mystery-box.opened .mystery-box-name{display:block;}
+
+/* ===== HOMEWORK ===== */
+.hw-layout{flex:1;display:flex;flex-direction:column;gap:16px;min-height:0;justify-content:center;}
+.hw-cards{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;}
+.hw-card{border-radius:16px;padding:22px 24px;display:flex;flex-direction:column;gap:8px;}
+.hw-card-label{font-size:12px;font-weight:900;color:rgba(255,255,255,0.7);text-transform:uppercase;letter-spacing:1px;}
+.hw-card-pages{font-size:32px;font-weight:900;color:white;}
+.hw-card-desc{font-size:15px;font-weight:400;color:rgba(255,255,255,0.85);line-height:1.4;}
+.hw-reminder{background:rgba(255,255,255,0.07);border-radius:14px;padding:16px 20px;font-size:16px;font-weight:400;color:white;text-align:center;line-height:1.5;}
+.hw-reminder strong{color:var(--yellow);}
+</style>
+</head>
+<body>
+
+<nav class="nav" id="mainNav" style="display:none;">
+  <button class="nav-arrow" onclick="changeSlide(-1)">&#9664;</button>
+  <div class="nav-pills" id="navPills"></div>
+  <button class="nav-arrow" onclick="changeSlide(1)">&#9654;</button>
+  <span class="nav-counter" id="navCounter"></span>
+</nav>
+
+<div class="slides-wrap" id="slidesWrap">
+
+<!-- SLIDE 0: COVER -->
+<div class="slide active" id="slide-0">
+  <div class="cover-hero">
+    <div class="cover-overlay"></div>
+    <div class="cover-meta">
+      <span class="cover-tag">WE GO &middot; SENIORS &middot; LEVEL 1</span>
+      <div class="cover-title"><span class="unit-num">Unit 2 &middot; </span><span class="unit-name">Relationships</span></div>
+      <div class="cover-session">Session 1 <span>&middot; Vocabulary &amp; Grammar</span></div>
+      <div class="cover-topics">Possessive Adjectives &middot; People in Your Life &middot; 60 min</div>
+    </div>
+  </div>
+  <div class="cover-buttons">
+    <button class="cover-btn" style="background:#7B2FBE;" onclick="goToSlide(1)"><span class="cover-btn-name">Warm-up</span><span class="cover-btn-sub">Two Truths &amp; a Lie</span></button>
+    <button class="cover-btn" style="background:#0057FF;" onclick="goToSlide(2)"><span class="cover-btn-name">Vocabulary</span><span class="cover-btn-sub">Who's Who in Your Life?</span></button>
+    <button class="cover-btn" style="background:#FF6B35;" onclick="goToSlide(3)"><span class="cover-btn-name">Vocab Practice</span><span class="cover-btn-sub">Describe My Person</span></button>
+    <button class="cover-btn" style="background:#F1C405;" onclick="goToSlide(4)"><span class="cover-btn-name" style="color:#05046A;">Grammar</span><span class="cover-btn-sub" style="color:rgba(5,4,106,0.75);">Possessive Adjectives</span></button>
+    <button class="cover-btn" style="background:#00C853;" onclick="goToSlide(5)"><span class="cover-btn-name">Grammar Practice</span><span class="cover-btn-sub">The Relationship Board</span></button>
+    <button class="cover-btn" style="background:#E91E8C;" onclick="goToSlide(6)"><span class="cover-btn-name">Speaking</span><span class="cover-btn-sub">My Circle &mdash; Describe your people</span></button>
+    <button class="cover-btn" style="background:#E53935;" onclick="goToSlide(7)"><span class="cover-btn-name">Exit Ticket</span><span class="cover-btn-sub">Mystery Box</span></button>
+    <button class="cover-btn" style="background:#4A148C;" onclick="goToSlide(8)"><span class="cover-btn-name">Homework</span><span class="cover-btn-sub">Book pages</span></button>
+  </div>
+</div>
+
+<!-- SLIDE 1: WARM-UP — TWO TRUTHS AND A LIE -->
+<div class="slide" id="slide-1">
+  <div class="section-header">
+    <span class="sh-badge" style="background:#7B2FBE;color:white;">WARM-UP</span>
+    <span class="sh-title">Two Truths and a Lie &mdash; Celebrity Edition</span>
+    <div class="sh-right"><span class="sh-book">8 min</span><span class="sh-counter" id="counter-1"></span></div>
+  </div>
+  <div class="slide-content">
+    <div class="warmup-layout">
+      <div class="warmup-celeb-panel">
+        <img class="warmup-celeb-img" id="celebImg" src="" alt="">
+        <div class="warmup-celeb-name" id="celebName"></div>
+        <div class="warmup-celeb-counter" id="celebCounter"></div>
+        <div class="warmup-celeb-nav">
+          <button class="warmup-nav-btn" onclick="prevCeleb()">&#9664; Prev</button>
+          <button class="warmup-nav-btn primary" onclick="revealLie()">&#128270; Reveal Lie</button>
+          <button class="warmup-nav-btn" onclick="nextCeleb()">Next &#9654;</button>
+        </div>
+      </div>
+      <div class="warmup-facts-panel">
+        <div class="warmup-model">Response model: <span>"I think number ___ is the lie."</span></div>
+        <div class="warmup-fact" id="fact-0" onclick="selectFact(0)">
+          <div class="warmup-fact-num">1</div>
+          <div class="warmup-fact-text" id="fact-text-0"></div>
+          <div class="warmup-fact-badge" id="fact-badge-0"></div>
+        </div>
+        <div class="warmup-fact" id="fact-1" onclick="selectFact(1)">
+          <div class="warmup-fact-num">2</div>
+          <div class="warmup-fact-text" id="fact-text-1"></div>
+          <div class="warmup-fact-badge" id="fact-badge-1"></div>
+        </div>
+        <div class="warmup-fact" id="fact-2" onclick="selectFact(2)">
+          <div class="warmup-fact-num">3</div>
+          <div class="warmup-fact-text" id="fact-text-2"></div>
+          <div class="warmup-fact-badge" id="fact-badge-2"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 2: VOCABULARY PRESENTATION — Words 1–9 (fusionado con navegación interna) -->
+<div class="slide" id="slide-2">
+  <div class="section-header">
+    <span class="sh-badge" style="background:#0057FF;color:white;">VOCABULARY</span>
+    <span class="sh-title">Who&rsquo;s Who in Your Life?</span>
+    <div class="sh-right">
+      <span class="sh-book">Book p. 29</span>
+      <span class="vocab-page-indicator" id="vocabPageIndicator">Words 1&ndash;5</span>
+      <span class="sh-counter" id="counter-2"></span>
+    </div>
+  </div>
+  <div class="slide-content">
+    <!-- PAGE 1: Words 1–5 -->
+    <div class="vocab-page" id="vocabPage1">
+      <div class="vocab-grid vocab-grid-5">
+        <div class="vocab-card">
+          <div class="vocab-card-img" style="background-image:url('https://files.manuscdn.com/user_upload_by_module/session_file/310519663634713668/fSnenSSOWVuIrbRv.jpg');"></div>
+          <div class="vocab-card-body"><div class="vocab-word">Friend</div><div class="vocab-example">"Ana is my friend."</div></div>
+        </div>
+        <div class="vocab-card">
+          <div class="vocab-card-img" style="background-image:url('https://files.manuscdn.com/user_upload_by_module/session_file/310519663634713668/hKFQTlYVQXIDMkem.jpg');"></div>
+          <div class="vocab-card-body"><div class="vocab-word">Colleague</div><div class="vocab-example">"Rosa is my colleague."</div></div>
+        </div>
+        <div class="vocab-card">
+          <div class="vocab-card-img" style="background-image:url('https://files.manuscdn.com/user_upload_by_module/session_file/310519663634713668/lZreHRlocOCxOQqY.jpg');"></div>
+          <div class="vocab-card-body"><div class="vocab-word">Boss</div><div class="vocab-example">"She is my boss."</div></div>
+        </div>
+        <div class="vocab-card">
+          <div class="vocab-card-img" style="background-image:url('https://files.manuscdn.com/user_upload_by_module/session_file/310519663634713668/eiuVtMLfHilKWtfo.jpg');"></div>
+          <div class="vocab-card-body"><div class="vocab-word">Classmate</div><div class="vocab-example">"Tom is my classmate."</div></div>
+        </div>
+        <div class="vocab-card">
+          <div class="vocab-card-img" style="background-image:url('https://files.manuscdn.com/user_upload_by_module/session_file/310519663634713668/GbZtqUkNETbIQwxI.jpg');"></div>
+          <div class="vocab-card-body"><div class="vocab-word">Neighbor</div><div class="vocab-example">"Rosa is my neighbor."</div></div>
+        </div>
+      </div>
+      <div class="vocab-nav-row">
+        <button class="vocab-nav-btn" onclick="goVocabPage(2)">Words 6&ndash;9 &#9654;</button>
+      </div>
+    </div>
+    <!-- PAGE 2: Words 6–9 -->
+    <div class="vocab-page" id="vocabPage2" style="display:none;">
+      <div class="vocab-grid vocab-grid-4">
+        <div class="vocab-card">
+          <div class="vocab-card-img" style="background-image:url('https://files.manuscdn.com/user_upload_by_module/session_file/310519663634713668/ZWuWbiiBPnphPQfe.jpg');"></div>
+          <div class="vocab-card-body"><div class="vocab-word">Best Friend</div><div class="vocab-example">"She is my best friend."</div></div>
+        </div>
+        <div class="vocab-card">
+          <div class="vocab-card-img" style="background-image:url('https://files.manuscdn.com/user_upload_by_module/session_file/310519663634713668/IxLtLcOxrueuiYXx.jpg');"></div>
+          <div class="vocab-card-body">
+            <div class="vocab-word">Fianc&eacute;e / Fianc&eacute;</div>
+            <div class="vocab-example">"She is my fianc&eacute;e." &nbsp;/&nbsp; "He is my fianc&eacute;."</div>
+          </div>
+        </div>
+        <div class="vocab-card">
+          <div class="vocab-card-img" style="background-image:url('https://files.manuscdn.com/user_upload_by_module/session_file/310519663634713668/YlTaBAmilpKTUoUJ.jpg');"></div>
+          <div class="vocab-card-body"><div class="vocab-word">Relative</div><div class="vocab-example">"They are my relatives."</div></div>
+        </div>
+        <div class="vocab-card">
+          <div class="vocab-card-img" style="background-image:url('https://files.manuscdn.com/user_upload_by_module/session_file/310519663634713668/glEguevemvzeMAuM.jpg');"></div>
+          <div class="vocab-card-body">
+            <div class="vocab-word">Girlfriend / Boyfriend</div>
+            <div class="vocab-example">"She is my girlfriend." &nbsp;/&nbsp; "He is my boyfriend."</div>
+          </div>
+        </div>
+      </div>
+      <div class="vocab-nav-row">
+        <button class="vocab-nav-btn secondary" onclick="goVocabPage(1)">&#9664; Words 1&ndash;5</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 3: VOCABULARY PRACTICE — DESCRIBE MY PERSON -->
+<div class="slide" id="slide-3">
+  <div class="section-header">
+    <span class="sh-badge" style="background:#FF6B35;color:white;">VOCAB PRACTICE</span>
+    <span class="sh-title">Describe My Person</span>
+    <div class="sh-right"><span class="sh-book">Book p. 29 &mdash; 10 min</span><span class="sh-counter" id="counter-3"></span></div>
+  </div>
+  <div class="slide-content">
+    <div class="scenario-layout">
+      <div class="scenario-img-wrap">
+        <img class="scenario-img" id="scenarioImg" src="" alt="">
+        <div class="scenario-counter-badge" id="scenarioCounter"></div>
+        <div class="scenario-nav-row">
+          <button class="warmup-nav-btn" onclick="prevScenario()">&#9664; Prev</button>
+          <button class="warmup-nav-btn primary" onclick="revealScenario()">&#128270; Reveal</button>
+          <button class="warmup-nav-btn" onclick="nextScenario()">Next &#9654;</button>
+        </div>
+      </div>
+      <div class="scenario-right">
+        <div class="scenario-model">Example: <span>&ldquo;Ra&uacute;l and I are getting married.&rdquo;</span> &#8594; <span style="opacity:0.5;">We are fianc&eacute;s.</span></div>
+        <div class="scenario-situation">
+          <div class="scenario-situation-label">Situation</div>
+          <div class="scenario-situation-text" id="scenarioText"></div>
+          <div class="scenario-situation-text scenario-part2" id="scenarioPart2" style="display:none;"></div>
+        </div>
+        <div class="scenario-options" id="scenarioOptions"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 4: GRAMMAR PRESENTATION — POSSESSIVE ADJECTIVES -->
+<div class="slide" id="slide-4">
+  <div class="section-header">
+    <span class="sh-badge" style="background:#F1C405;color:#05046A;">GRAMMAR</span>
+    <span class="sh-title">It&rsquo;s Mine! &mdash; Possessive Adjectives</span>
+    <div class="sh-right"><span class="sh-book">Book p. 30 &mdash; 10 min</span><span class="sh-counter" id="counter-4"></span></div>
+  </div>
+  <div class="slide-content">
+    <div class="grammar-pres-layout">
+      <div class="grammar-left-col">
+        <div class="grammar-grid">
+          <div class="gg-header gg-col-pronoun">Subject Pronoun</div>
+          <div class="gg-header gg-col-arrow"></div>
+          <div class="gg-header gg-col-possessive">Possessive Adjective</div>
+          <div class="gg-header gg-col-arrow"></div>
+          <div class="gg-header gg-col-example">Example Sentence</div>
+
+          <div class="gg-cell gg-col-pronoun">I</div>
+          <div class="gg-cell gg-col-arrow">→</div>
+          <div class="gg-cell gg-col-possessive">MY</div>
+          <div class="gg-cell gg-col-arrow">→</div>
+          <div class="gg-cell gg-col-example">"This is&nbsp;<strong style="color:var(--yellow)">my</strong>&nbsp;neighbor, Rosa."</div>
+
+          <div class="gg-cell gg-col-pronoun">You</div>
+          <div class="gg-cell gg-col-arrow">→</div>
+          <div class="gg-cell gg-col-possessive">YOUR</div>
+          <div class="gg-cell gg-col-arrow">→</div>
+          <div class="gg-cell gg-col-example">"What is&nbsp;<strong style="color:var(--yellow)">your</strong>&nbsp;friend's name?"</div>
+
+          <div class="gg-cell gg-col-pronoun">He</div>
+          <div class="gg-cell gg-col-arrow">→</div>
+          <div class="gg-cell gg-col-possessive">HIS</div>
+          <div class="gg-cell gg-col-arrow">→</div>
+          <div class="gg-cell gg-col-example">"Carlos is&nbsp;<strong style="color:var(--yellow)">his</strong>&nbsp;colleague."</div>
+
+          <div class="gg-cell gg-col-pronoun">She</div>
+          <div class="gg-cell gg-col-arrow">→</div>
+          <div class="gg-cell gg-col-possessive">HER</div>
+          <div class="gg-cell gg-col-arrow">→</div>
+          <div class="gg-cell gg-col-example">"Ana is&nbsp;<strong style="color:var(--yellow)">her</strong>&nbsp;best friend."</div>
+
+          <div class="gg-cell gg-col-pronoun">It</div>
+          <div class="gg-cell gg-col-arrow">→</div>
+          <div class="gg-cell gg-col-possessive">ITS</div>
+          <div class="gg-cell gg-col-arrow">→</div>
+          <div class="gg-cell gg-col-example">"<strong style="color:var(--yellow)">Its</strong>&nbsp;name is Max."</div>
+
+          <div class="gg-cell gg-col-pronoun">We</div>
+          <div class="gg-cell gg-col-arrow">→</div>
+          <div class="gg-cell gg-col-possessive">OUR</div>
+          <div class="gg-cell gg-col-arrow">→</div>
+          <div class="gg-cell gg-col-example">"She is&nbsp;<strong style="color:var(--yellow)">our</strong>&nbsp;teacher."</div>
+
+          <div class="gg-cell gg-col-pronoun">They</div>
+          <div class="gg-cell gg-col-arrow">→</div>
+          <div class="gg-cell gg-col-possessive">THEIR</div>
+          <div class="gg-cell gg-col-arrow">→</div>
+          <div class="gg-cell gg-col-example">"He is&nbsp;<strong style="color:var(--yellow)">their</strong>&nbsp;relative."</div>
+        </div>
+        <div class="grammar-verification">
+        <div class="grammar-vq" onclick="toggleVQ(this)">
+          <div class="grammar-vq-question">&#128172; What&rsquo;s <span>your</span> name?</div>
+          <div class="grammar-vq-answer"><strong style="color:var(--yellow)">My</strong> name is _________.</div>
+        </div>
+        <div class="grammar-vq" onclick="toggleVQ(this)">
+          <div class="grammar-vq-question">&#128172; What&rsquo;s <span>your</span> best friend&rsquo;s name?</div>
+          <div class="grammar-vq-answer"><strong style="color:var(--yellow)">His / Her</strong> name is _________.</div>
+        </div>
+        <div class="grammar-vq" onclick="toggleVQ(this)">
+          <div class="grammar-vq-question">&#128172; What&rsquo;s <span>your</span> dog&rsquo;s name?</div>
+          <div class="grammar-vq-answer"><strong style="color:var(--yellow)">Its</strong> name is _________.</div>
+        </div>
+        <div class="grammar-vq" onclick="toggleVQ(this)">
+          <div class="grammar-vq-question">&#128172; What&rsquo;s <span>your</span> neighbor&rsquo;s name?</div>
+          <div class="grammar-vq-answer"><strong style="color:var(--yellow)">His / Her</strong> name is _________.</div>
+        </div>
+        <div class="grammar-vq" onclick="toggleVQ(this)">
+          <div class="grammar-vq-question">&#128172; What&rsquo;s <span>your</span> English teacher&rsquo;s name?</div>
+          <div class="grammar-vq-answer"><strong style="color:var(--yellow)">His / Her</strong> name is _________.</div>
+        </div>
+        <div class="grammar-vq" onclick="toggleVQ(this)">
+          <div class="grammar-vq-question">&#128172; What&rsquo;s <span>your</span> colleague&rsquo;s name?</div>
+          <div class="grammar-vq-answer"><strong style="color:var(--yellow)">His / Her</strong> name is _________.</div>
+        </div>
+        </div><!-- end grammar-verification -->
+      </div><!-- end grammar-left-col -->
+
+      <!-- RIGHT COLUMN: decorative image -->
+      <div class="grammar-right-col">
+        <img src="https://files.manuscdn.com/user_upload_by_module/session_file/310519663634713668/cXJnySMhhXbBBVHx.jpg"
+             id="grammarDecoImg"
+             alt="Relationships"
+             style="width:100%;flex:1;object-fit:cover;border-radius:18px;border:2px solid rgba(255,255,255,0.12);box-shadow:0 8px 32px rgba(0,0,0,0.4);min-height:0;">
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 5: GRAMMAR PRACTICE — THE RELATIONSHIP BOARD -->
+<div class="slide" id="slide-5">
+  <div class="section-header">
+    <span class="sh-badge" style="background:#00C853;color:#05046A;">GRAMMAR PRACTICE</span>
+    <span class="sh-title">The Relationship Board</span>
+    <div class="sh-right"><span class="sh-book">10 min</span><span class="sh-counter" id="counter-5"></span></div>
+  </div>
+  <div class="slide-content">
+    <div class="rel-board-layout">
+
+      <!-- PAGE 1: BLOCK 1 — Drag & Drop -->
+      <div class="rel-block-page active" id="gpPage1">
+        <div class="rel-block-header">
+          <span class="rel-block-badge" style="background:#00C853;color:#05046A;">Block 1</span>
+          <span class="rel-block-title">Complete with the correct possessive adjective</span>
+          <span class="rel-block-time">5 min</span>
+        </div>
+        <div class="rel-model"><span>Model:</span> &ldquo;Maria calls <strong style="color:var(--yellow)">her</strong> sister every Sunday.&rdquo;</div>
+        <!-- Token bank -->
+        <div class="drag-tokens" id="tokenBank"></div>
+        <!-- Two-column sentences -->
+        <div class="rel-block1-cols" id="block1Sentences"></div>
+        <div class="rel-block-nav">
+          <div style="display:flex;gap:8px;">
+            <button class="rel-check-btn" onclick="checkBlock1()">&#10003; Check Answers</button>
+            <button class="rel-reset-btn" onclick="resetBlock1()">&#8635; Reset</button>
+          </div>
+          <span class="rel-block-indicator">1 / 2</span>
+          <button class="rel-block-nav-btn primary" onclick="goGPPage(2)">Block 2 &#9654;</button>
+        </div>
+      </div>
+
+      <!-- PAGE 2: BLOCK 2 — Roberto's World -->
+      <div class="rel-block-page" id="gpPage2">
+        <div class="rel-block-header">
+          <span class="rel-block-badge" style="background:#0057FF;color:white;">Block 2</span>
+          <span class="rel-block-title">Roberto&rsquo;s World &mdash; Describe his relationships</span>
+          <span class="rel-block-time">5 min</span>
+        </div>
+        <div class="rel-model-block2"><span>Model:</span> &ldquo;She is <strong style="color:var(--teal)">Diana</strong>. She is his <strong style="color:var(--teal)">sister</strong>.&rdquo;</div>
+        <div class="roberto-world" id="robertoWorld">
+          <div class="roberto-center">
+            <img class="roberto-img" src="https://files.manuscdn.com/user_upload_by_module/session_file/310519663634713668/XUVtHvfIKMyyTnpj.jpg" alt="Roberto">
+            <div class="roberto-label">Roberto</div>
+          </div>
+        </div>
+        <div class="rel-block-nav">
+          <button class="rel-block-nav-btn" onclick="goGPPage(1)">&#9664; Block 1</button>
+          <span class="rel-block-indicator">2 / 2</span>
+          <div></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 6: SPEAKING PRACTICE — MY CIRCLE -->
+<div class="slide" id="slide-6">
+  <div class="section-header">
+    <span class="sh-badge" style="background:#E91E8C;color:white;">SPEAKING</span>
+    <span class="sh-title">Tell Me About Yourself</span>
+    <div class="sh-right"><span class="sh-book">9 min</span><span class="sh-counter" id="counter-6"></span></div>
+  </div>
+  <!-- Speaking layout: two equal columns, both fit within the slide without scrolling -->
+  <div style="flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:0 18px 14px 18px;overflow:hidden;">
+
+    <!-- LEFT: label + text + image stacked, image fills remaining space -->
+    <div style="display:flex;flex-direction:column;gap:10px;min-height:0;overflow:hidden;">
+      <div style="font-family:'Space Mono',monospace;font-size:10px;font-weight:700;color:var(--yellow);letter-spacing:1px;flex-shrink:0;">MODEL</div>
+      <div id="speakingModelText" style="font-size:18px;font-weight:400;color:white;line-height:1.7;flex-shrink:0;">
+        &ldquo;I am married. <span style="color:var(--yellow);font-weight:600;">My</span> husband is a doctor. <span style="color:var(--yellow);font-weight:600;">His</span> name is Ra&uacute;l. I have two children. <span style="color:var(--yellow);font-weight:600;">Their</span> names are Sophia and Carlos. I work in a hospital. <span style="color:var(--yellow);font-weight:600;">My</span> best friend is a nurse. <span style="color:var(--yellow);font-weight:600;">Her</span> name is Karina. I have a dog. <span style="color:var(--yellow);font-weight:600;">Its</span> name is Coco. I have three brothers. <span style="color:var(--yellow);font-weight:600;">Their</span> names are Jos&eacute;, Pedro and Marianne.&rdquo;
+      </div>
+      <!-- Image takes all remaining vertical space in this column -->
+      <div style="flex:1;min-height:0;border-radius:14px;overflow:hidden;">
+        <img src="https://files.manuscdn.com/user_upload_by_module/session_file/310519663634713668/rHmHocoWpHKZieDn.jpg" alt="Model family" style="width:100%;height:100%;object-fit:cover;object-position:center 30%;display:block;" />
+      </div>
+    </div>
+
+    <!-- RIGHT: label + textarea with RESET button overlaid inside -->
+    <div id="speakingRight" style="display:flex;flex-direction:column;gap:8px;min-height:0;">
+      <div style="font-family:'Space Mono',monospace;font-size:10px;font-weight:700;color:rgba(255,255,255,0.5);letter-spacing:1px;flex-shrink:0;">STUDENT&rsquo;S PARAGRAPH &mdash; WHO WROTE THIS?</div>
+      <div style="flex:1;min-height:0;position:relative;">
+        <textarea id="speakingPaste" placeholder="Paste the student's paragraph here..." style="width:100%;height:100%;background:rgba(255,255,255,0.06);border:2px solid rgba(255,255,255,0.2);border-radius:14px;color:white;font-size:18px;font-weight:400;font-family:'Barlow',sans-serif;line-height:1.7;padding:18px 22px 50px 22px;resize:none;outline:none;box-sizing:border-box;"></textarea>
+        <button onclick="document.getElementById('speakingPaste').value='';document.getElementById('speakingPaste').focus();" style="position:absolute;bottom:12px;right:14px;background:rgba(255,255,255,0.15);border:1.5px solid rgba(255,255,255,0.3);color:white;font-family:'Space Mono',monospace;font-size:11px;font-weight:700;padding:6px 18px;border-radius:8px;cursor:pointer;letter-spacing:1px;transition:background 0.2s;" onmouseover="this.style.background='rgba(255,255,255,0.28)'" onmouseout="this.style.background='rgba(255,255,255,0.15)'">&#8635; RESET</button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- SLIDE 7: EXIT TICKET — MYSTERY BOX -->
+<div class="slide" id="slide-7">
+  <div class="section-header">
+    <span class="sh-badge" style="background:#E53935;color:white;">EXIT TICKET</span>
+    <span class="sh-title">Mystery Box &mdash; Who Is This Person?</span>
+    <div class="sh-right"><span class="sh-book">Book p. 29 &nbsp;·&nbsp; 8 min</span><span class="sh-counter" id="counter-7"></span></div>
+  </div>
+  <div class="slide-content">
+    <div class="mystery-layout">
+      <div class="mystery-model">
+        <div class="mystery-model-label">Response model:</div>
+        <div class="mystery-model-text"><em>"He is Harry Styles, he is my boyfriend and he is a singer."</em></div>
+      </div>
+      <div class="mystery-grid" id="mysteryGrid"></div>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 8: HOMEWORK -->
+<div class="slide" id="slide-8">
+  <div class="section-header">
+    <span class="sh-badge" style="background:#4A148C;color:white;">HOMEWORK</span>
+    <span class="sh-title">For Next Class</span>
+    <div class="sh-right"><span class="sh-book">Book pp. 29 &amp; 31</span><span class="sh-counter" id="counter-8"></span></div>
+  </div>
+  <div class="slide-content">
+    <div class="hw-layout">
+      <div class="hw-cards">
+        <div class="hw-card" style="background:rgba(0,87,255,0.2);border:2px solid rgba(0,87,255,0.4);">
+          <div class="hw-card-label">Vocabulary</div>
+          <div class="hw-card-pages">p. 29 — Ex. A</div>
+          <div class="hw-card-desc">Relationships matching exercise.</div>
+        </div>
+        <div class="hw-card" style="background:rgba(0,200,83,0.2);border:2px solid rgba(0,200,83,0.4);">
+          <div class="hw-card-label">Grammar — Exercise A</div>
+          <div class="hw-card-pages">p. 31 — Ex. A</div>
+          <div class="hw-card-desc">Possessive adjectives fill-in.</div>
+        </div>
+        <div class="hw-card" style="background:rgba(241,196,5,0.18);border:2px solid rgba(241,196,5,0.4);">
+          <div class="hw-card-label">Grammar — Exercise B</div>
+          <div class="hw-card-pages">p. 31 — Ex. B</div>
+          <div class="hw-card-desc">Possessive adjectives sentence completion.</div>
+        </div>
+        <div class="hw-card" style="background:rgba(233,30,140,0.18);border:2px solid rgba(233,30,140,0.4);">
+          <div class="hw-card-label">Grammar — Exercise C</div>
+          <div class="hw-card-pages">p. 31 — Ex. C</div>
+          <div class="hw-card-desc">Possessive adjectives in context.</div>
+        </div>
+      </div>
+      <div class="hw-reminder">Complete <strong>all exercises</strong> on pages 29 and 31 to consolidate today&rsquo;s vocabulary and grammar. &#128218;</div>
+    </div>
+  </div>
+</div>
+
+</div><!-- /slides-wrap -->
+
+<script>
+const slides = document.querySelectorAll('.slide');
+const totalSlides = slides.length;
+let currentSlide = 0;
+const navLabels = ['Cover','Warm-up','Vocabulary','Vocab Practice','Grammar','Grammar Practice','Speaking','Exit Ticket','Homework'];
+
+function buildNav() {
+  const pills = document.getElementById('navPills');
+  navLabels.forEach((label, i) => {
+    if (i === 0) return;
+    const pill = document.createElement('button');
+    pill.className = 'nav-pill';
+    pill.textContent = label;
+    pill.onclick = () => goToSlide(i);
+    pills.appendChild(pill);
+  });
+}
+
+function updateNav() {
+  document.querySelectorAll('.nav-pill').forEach((p, i) => {
+    p.classList.toggle('active', i + 1 === currentSlide);
+  });
+  document.getElementById('navCounter').textContent = currentSlide + ' / ' + (totalSlides - 1);
+  for (let i = 1; i < totalSlides; i++) {
+    const el = document.getElementById('counter-' + i);
+    if (el) el.textContent = i + ' / ' + (totalSlides - 1);
+  }
+  const nav = document.getElementById('mainNav');
+  nav.style.display = currentSlide === 0 ? 'none' : 'flex';
+  document.getElementById('slidesWrap').style.paddingTop = currentSlide === 0 ? '0' : '50px';
+}
+
+function goToSlide(n) {
+  slides[currentSlide].classList.remove('active');
+  currentSlide = Math.max(0, Math.min(n, totalSlides - 1));
+  slides[currentSlide].classList.add('active');
+  updateNav();
+  if (currentSlide === 1) initWarmup();
+  if (currentSlide === 2) goVocabPage(1);
+  if (currentSlide === 3) initScenario();
+  if (currentSlide === 5) { initBlock1(); initRobertoWorld(); }
+  if (currentSlide === 6) setTimeout(alignSpeakingImg, 50);
+  if (currentSlide === 7) initMysteryBox();
+}
+
+function alignSpeakingImg() {
+  const right = document.getElementById('speakingRight');
+  const left = document.getElementById('speakingLeft');
+  const imgWrap = document.getElementById('speakingImgWrap');
+  const textarea = document.getElementById('speakingPaste');
+  if (!right || !left || !imgWrap) return;
+  // Set the textarea height to match the right column content area
+  const rightH = right.getBoundingClientRect().height;
+  if (textarea) textarea.style.height = (rightH - 50) + 'px'; // 50px for label + reset button
+  // Clip the left column to the same height as the right column
+  left.style.height = rightH + 'px';
+}
+
+function changeSlide(dir) { goToSlide(currentSlide + dir); }
+
+/* ===== WARM-UP DATA — CORRECCIÓN 1: lie en posiciones variadas ===== */
+const celebData = [
+  {
+    name: 'Shakira',
+    img: 'https://files.manuscdn.com/user_upload_by_module/session_file/310519663634713668/ApeWFnSvDunczvDC.jpg',
+    facts: [
+      'She started her music career at age 8.',           // LIE (pos 0)
+      'She was born in Barranquilla, Colombia.',
+      'She speaks 5 languages: Spanish, English, Portuguese, Italian and Arabic.'
+    ],
+    lie: 0
+  },
+  {
+    name: 'Dwayne "The Rock" Johnson',
+    img: 'https://files.manuscdn.com/user_upload_by_module/session_file/310519663634713668/MTFGIJbuIKLgIksI.jpg',
+    facts: [
+      'He played professional football before becoming an actor.',
+      'He has a twin brother who is also an actor.',      // LIE (pos 1)
+      'He was born in Hayward, California.'
+    ],
+    lie: 1
+  },
+  {
+    name: 'Adele',
+    img: 'https://files.manuscdn.com/user_upload_by_module/session_file/310519663634713668/yiXvvdJEDmJYCmHh.jpg',
+    facts: [
+      'She was born in Tottenham, London.',
+      'Her album "21" is one of the best-selling albums of all time.',
+      'She studied acting at the Royal Academy of Dramatic Art.'  // LIE (pos 2)
+    ],
+    lie: 2
+  },
+  {
+    name: 'Lionel Messi',
+    img: 'https://files.manuscdn.com/user_upload_by_module/session_file/310519663634713668/ZJKcyDeOELPtPhRP.jpg',
+    facts: [
+      'He speaks 4 languages fluently.',                  // LIE (pos 0)
+      'He was born in Rosario, Argentina.',
+      'He has won the Ballon d\'Or award 8 times.'
+    ],
+    lie: 0
+  },
+  {
+    name: 'Jennifer Lopez',
+    img: 'https://files.manuscdn.com/user_upload_by_module/session_file/310519663634713668/HkbazjhHMZNJyxlw.jpg',
+    facts: [
+      'She was born in the Bronx, New York.',
+      'She has won 3 Grammy Awards for Best Pop Album.',  // LIE (pos 1)
+      'She started her career as a dancer on the TV show "In Living Color".'
+    ],
+    lie: 1
+  }
+];
+
+let currentCeleb = 0;
+let lieRevealed = false;
+
+function initWarmup() { loadCeleb(0); }
+
+function loadCeleb(idx) {
+  currentCeleb = idx;
+  lieRevealed = false;
+  const c = celebData[idx];
+  document.getElementById('celebImg').src = c.img;
+  document.getElementById('celebName').textContent = c.name;
+  document.getElementById('celebCounter').textContent = (idx + 1) + ' / ' + celebData.length;
+  for (let i = 0; i < 3; i++) {
+    document.getElementById('fact-text-' + i).textContent = c.facts[i];
+    const el = document.getElementById('fact-' + i);
+    el.className = 'warmup-fact';
+    document.getElementById('fact-badge-' + i).textContent = '';
+  }
+}
+
+function revealLie() {
+  if (lieRevealed) return;
+  lieRevealed = true;
+  const c = celebData[currentCeleb];
+  for (let i = 0; i < 3; i++) {
+    const el = document.getElementById('fact-' + i);
+    const badge = document.getElementById('fact-badge-' + i);
+    if (i === c.lie) {
+      el.classList.add('is-lie');
+      badge.textContent = '🚫 LIE';
+    } else {
+      el.classList.add('is-truth');
+      badge.textContent = '✓ TRUE';
+    }
+  }
+}
+
+function selectFact(idx) { if (!lieRevealed) return; }
+function nextCeleb() { if (currentCeleb < celebData.length - 1) loadCeleb(currentCeleb + 1); }
+function prevCeleb() { if (currentCeleb > 0) loadCeleb(currentCeleb - 1); }
+
+/* ===== VOCABULARY PRACTICE DATA ===== */
+const scenarioData = [
+  { part1: 'Maria and I work together.', part2: 'We are colleagues.', img: 'https://files.manuscdn.com/user_upload_by_module/session_file/310519663634713668/IhhuercBnONYxVgR.jpg', options: ['a) Friends', 'b) Colleagues', 'c) Classmates'], correct: 1 },
+  { part1: 'Anna lives next to me.', part2: 'She is my neighbor.', img: 'https://files.manuscdn.com/user_upload_by_module/session_file/310519663634713668/HXXWuzATztpOHXxU.jpg', options: ['a) Classmate', 'b) Relative', 'c) Neighbor'], correct: 2 },
+  { part1: 'Tom and I are in the same class.', part2: 'We are classmates.', img: 'https://files.manuscdn.com/user_upload_by_module/session_file/310519663634713668/ZvrZfSxZYyfkNbyD.jpg', options: ['a) Colleagues', 'b) Classmates', 'c) Neighbors'], correct: 1 },
+  { part1: 'Lisa is my favorite person. She is always there for me.', part2: 'She is my best friend.', img: 'https://files.manuscdn.com/user_upload_by_module/session_file/310519663634713668/SsBspkQXbllqWLuh.jpg', options: ['a) Colleague', 'b) Neighbor', 'c) Best Friend'], correct: 2 },
+  { part1: 'Carlos and Diana have a ring. They are getting married.', part2: 'They are fianc\u00e9 and fianc\u00e9e.', img: 'https://files.manuscdn.com/user_upload_by_module/session_file/310519663634713668/YErxaPIyOdjhgqNp.jpg', options: ['a) Fianc\u00e9 / Fianc\u00e9e', 'b) Boyfriend / Girlfriend', 'c) Relatives'], correct: 0 },
+  { part1: 'Mr. Jackson is in charge. We all listen to him at work.', part2: 'He is our boss.', img: 'https://files.manuscdn.com/user_upload_by_module/session_file/310519663634713668/XeTZwMcIufnTLyQP.jpg', options: ['a) Colleague', 'b) Boss', 'c) Classmate'], correct: 1 },
+  { part1: 'Tom and I play tennis on Saturdays.', part2: 'We are friends.', img: 'https://files.manuscdn.com/user_upload_by_module/session_file/310519663634713668/cMgPQsKWhHttrfqZ.jpg', options: ['a) Friends', 'b) Relatives', 'c) Colleagues'], correct: 0 },
+  { part1: 'Sandra is my mom\'s sister.', part2: 'She is my relative.', img: 'https://files.manuscdn.com/user_upload_by_module/session_file/310519663634713668/MMkLRmndUJcLgxVn.jpg', options: ['a) Neighbor', 'b) Friend', 'c) Relative'], correct: 2 },
+  { part1: 'David and Lisa go everywhere together.', part2: 'They are boyfriend and girlfriend.', img: 'https://files.manuscdn.com/user_upload_by_module/session_file/310519663634713668/IyauphJJWPADUcmO.jpg', options: ['a) Classmates', 'b) Boyfriend / Girlfriend', 'c) Colleagues'], correct: 1 },
+  { part1: 'Paul and I study English together.', part2: 'We are classmates.', img: 'https://files.manuscdn.com/user_upload_by_module/session_file/310519663634713668/thhKTquGfMyqzJTF.jpg', options: ['a) Classmates', 'b) Neighbors', 'c) Colleagues'], correct: 0 }
+];
+
+let currentScenario = 0;
+let scenarioRevealed = false;
+
+function initScenario() { loadScenario(0); }
+
+function loadScenario(idx) {
+  currentScenario = idx;
+  scenarioRevealed = false;
+  const s = scenarioData[idx];
+  document.getElementById('scenarioImg').src = s.img;
+  document.getElementById('scenarioText').textContent = s.part1;
+  const p2 = document.getElementById('scenarioPart2');
+  if (p2) { p2.textContent = s.part2; p2.style.display = 'none'; }
+  document.getElementById('scenarioCounter').textContent = (idx + 1) + ' / ' + scenarioData.length;
+  const opts = document.getElementById('scenarioOptions');
+  opts.innerHTML = '';
+  s.options.forEach((opt, i) => {
+    const div = document.createElement('div');
+    div.className = 'scenario-option';
+    div.innerHTML = '<div class="scenario-option-letter">' + opt[0] + '</div><div class="scenario-option-text">' + opt.slice(3) + '</div>';
+    div.onclick = () => selectOption(i);
+    opts.appendChild(div);
+  });
+}
+
+function selectOption(idx) {
+  if (scenarioRevealed) return;
+  scenarioRevealed = true;
+  const s = scenarioData[currentScenario];
+  document.querySelectorAll('.scenario-option').forEach((el, i) => {
+    if (i === s.correct) el.classList.add('correct');
+  });
+  const p2 = document.getElementById('scenarioPart2');
+  if (p2) p2.style.display = 'inline';
+}
+
+function revealScenario() { if (!scenarioRevealed) selectOption(scenarioData[currentScenario].correct); }
+function nextScenario() { if (currentScenario < scenarioData.length - 1) loadScenario(currentScenario + 1); }
+function prevScenario() { if (currentScenario > 0) loadScenario(currentScenario - 1); }
+
+/* ===== GRAMMAR PRACTICE BLOCK 1 — CORRECCIÓN 6: DRAG & DROP ===== */
+const block1Data = [
+  { before: 'Sandra is', after: 'neighbor.', answer: 'my', opts: ['my','their'] },
+  { before: 'Carlos loves', after: 'dog.', answer: 'his', opts: ['his','her'] },
+  { before: 'Ana and I visit', after: 'relatives.', answer: 'our', opts: ['our','their'] },
+  { before: 'Lisa calls', after: 'best friend every day.', answer: 'her', opts: ['her','his'] },
+  { before: 'The students like', after: 'teacher.', answer: 'their', opts: ['their','our'] },
+  { before: 'Do you know', after: 'classmates?', answer: 'your', opts: ['your','my'] },
+  { before: 'Roberto introduces', after: 'fiancée.', answer: 'his', opts: ['his','their'] },
+  { before: 'The cat drinks', after: 'water.', answer: 'its', opts: ['its','her'] },
+  { before: 'I work with', after: 'colleague, Tom.', answer: 'my', opts: ['my','your'] },
+  { before: 'They introduce', after: 'boss to the team.', answer: 'their', opts: ['their','our'] }
+];
+
+// All unique tokens for the bank
+const allTokens = ['my','your','his','her','its','our','their'];
+let block1Initialized = false;
+let draggedToken = null;
+
+function initBlock1() {
+  if (block1Initialized) return;
+  block1Initialized = true;
+
+  // Build token bank
+  const bank = document.getElementById('tokenBank');
+  allTokens.forEach(tok => {
+    const btn = document.createElement('div');
+    btn.className = 'drag-token';
+    btn.textContent = tok.toUpperCase();
+    btn.dataset.token = tok;
+    btn.draggable = true;
+    btn.addEventListener('dragstart', e => {
+      draggedToken = tok;
+      e.dataTransfer.effectAllowed = 'copy';
+    });
+    btn.addEventListener('touchstart', e => { draggedToken = tok; }, {passive:true});
+    bank.appendChild(btn);
+  });
+
+  // Build sentences — column order: 1-5 left col, 6-10 right col
+  const container = document.getElementById('block1Sentences');
+  block1Data.forEach((item, idx) => {
+    const row = document.createElement('div');
+    row.className = 'rel-sentence';
+    row.dataset.idx = idx;
+    // Place items in correct column: idx 0-4 → col 1, idx 5-9 → col 2
+    const col = idx < 5 ? 1 : 2;
+    const rowNum = idx < 5 ? idx + 1 : idx - 4;
+    row.style.gridColumn = col;
+    row.style.gridRow = rowNum;
+
+    const num = document.createElement('span');
+    num.className = 'rel-sentence-num';
+    num.textContent = (idx + 1) + '.';
+
+    const textSpan = document.createElement('span');
+    textSpan.className = 'rel-sentence-text';
+
+    const before = document.createTextNode(item.before + ' ');
+    const drop = document.createElement('span');
+    drop.className = 'drop-zone';
+    drop.dataset.idx = idx;
+    drop.textContent = '___';
+    const after = document.createTextNode(' ' + item.after);
+
+    // Drag events on drop zone
+    drop.addEventListener('dragover', e => { e.preventDefault(); drop.classList.add('drag-over'); });
+    drop.addEventListener('dragleave', () => drop.classList.remove('drag-over'));
+    drop.addEventListener('drop', e => {
+      e.preventDefault();
+      drop.classList.remove('drag-over');
+      if (draggedToken) {
+        drop.textContent = draggedToken.toUpperCase();
+        drop.dataset.placed = draggedToken;
+        drop.classList.add('filled');
+        drop.classList.remove('correct','wrong');
+      }
+    });
+    // Touch tap to place
+    drop.addEventListener('click', () => {
+      if (draggedToken) {
+        drop.textContent = draggedToken.toUpperCase();
+        drop.dataset.placed = draggedToken;
+        drop.classList.add('filled');
+        drop.classList.remove('correct','wrong');
+        draggedToken = null;
+      } else if (drop.dataset.placed) {
+        // Click filled zone to clear
+        drop.textContent = '___';
+        delete drop.dataset.placed;
+        drop.classList.remove('filled','correct','wrong');
+      }
+    });
+
+    textSpan.appendChild(before);
+    textSpan.appendChild(drop);
+    textSpan.appendChild(after);
+    row.appendChild(num);
+    row.appendChild(textSpan);
+    container.appendChild(row);
+  });
+}
+
+function checkBlock1() {
+  const drops = document.querySelectorAll('#block1Sentences .drop-zone');
+  drops.forEach((drop, i) => {
+    const placed = drop.dataset.placed;
+    if (!placed) return;
+    drop.classList.remove('filled');
+    if (placed === block1Data[i].answer) {
+      drop.classList.add('correct');
+    } else {
+      drop.classList.add('wrong');
+    }
+  });
+}
+
+function resetBlock1() {
+  const drops = document.querySelectorAll('#block1Sentences .drop-zone');
+  drops.forEach(drop => {
+    drop.textContent = '___';
+    delete drop.dataset.placed;
+    drop.classList.remove('filled','correct','wrong');
+  });
+  draggedToken = null;
+}
+
+/* ===== ROBERTO'S WORLD ===== */
+const robertoMinis = [
+  { num:1,  label: 'Classmates', name: 'Tom & Jake',    img: 'https://files.manuscdn.com/user_upload_by_module/session_file/310519663634713668/GbfKsnVdQVNgNDDm.jpg', top: '8%',  left: '72%'  },
+  { num:2,  label: 'Friend',     name: 'Karla',         img: 'https://files.manuscdn.com/user_upload_by_module/session_file/310519663634713668/TfXWIPjjcZSnGdNj.jpg', top: '22%', left: '82%' },
+  { num:3,  label: 'Boss',       name: 'Ms. Harris',    img: 'https://files.manuscdn.com/user_upload_by_module/session_file/310519663634713668/FgvWqNMUWwjSNcJa.jpg', top: '50%', left: '92%' },
+  { num:4,  label: 'Colleague',  name: 'Mark',          img: 'https://files.manuscdn.com/user_upload_by_module/session_file/310519663634713668/CvXnKkGSaAPZaVKi.jpg', top: '78%', left: '78%' },
+  { num:5,  label: 'Neighbors',  name: 'The Smiths',    img: 'https://files.manuscdn.com/user_upload_by_module/session_file/310519663634713668/bePUnHBbueTtVADp.jpg', top: '90%', left: '50%' },
+  { num:6,  label: 'Relatives',  name: 'The Andersons', img: 'https://files.manuscdn.com/user_upload_by_module/session_file/310519663634713668/kDuXiKvLqhAaarpK.jpg', top: '78%', left: '22%' },
+  { num:7,  label: 'Pet',        name: 'Luna',          img: 'https://files.manuscdn.com/user_upload_by_module/session_file/310519663634713668/PGbKBAZHNOEJRPTi.jpg', top: '50%', left: '8%'  },
+  { num:8,  label: 'Fiancée',    name: 'Amy',           img: 'https://files.manuscdn.com/user_upload_by_module/session_file/310519663634713668/UycHwvRHyoZpismo.jpg', top: '22%', left: '18%' },
+  { num:9,  label: 'Best Friend',name: 'Sam',           img: 'https://files.manuscdn.com/user_upload_by_module/session_file/310519663634713668/RYKEFKukuAIPIFLG.jpg', top: '8%',  left: '28%' },
+  { num:10, label: 'Teacher',    name: 'Ms. Parker',    img: 'https://files.manuscdn.com/user_upload_by_module/session_file/310519663634713668/nTbyFFMtvXdDUYZG.jpg', top: '8%',  left: '50%' }
+];
+
+function initRobertoWorld() {
+  const world = document.getElementById('robertoWorld');
+  if (world.querySelectorAll('.roberto-mini').length > 0) return;
+  robertoMinis.forEach((mini) => {
+    const div = document.createElement('div');
+    div.className = 'roberto-mini';
+    div.style.top = mini.top;
+    div.style.left = mini.left;
+    div.innerHTML = '<div style="position:relative;"><img class="roberto-mini-img" src="' + mini.img + '" alt="' + mini.label + '"><div class="roberto-mini-num">' + mini.num + '</div></div><div class="roberto-mini-label">' + mini.name + ' / ' + mini.label + '</div>';
+    div.addEventListener('click', () => openImgModal(mini.img, mini.name, mini.label, mini.num));
+    world.appendChild(div);
+  });
+}
+
+/* ===== MYSTERY BOX ===== */
+const mysteryCelebs = [
+  { name: 'Beyoncé',           img: 'https://files.manuscdn.com/user_upload_by_module/session_file/310519663634713668/wrkLOBviPkUjseyd.jpg' },
+  { name: 'Cristiano Ronaldo', img: 'https://files.manuscdn.com/user_upload_by_module/session_file/310519663634713668/AyemvbYvPSIUJkIn.jpg' },
+  { name: 'Taylor Swift',      img: 'https://files.manuscdn.com/user_upload_by_module/session_file/310519663634713668/sZxsgqBYykwDsNzr.jpg' },
+  { name: 'Will Smith',        img: 'https://files.manuscdn.com/user_upload_by_module/session_file/310519663634713668/bvvcNYWDbZDXCDcA.jpg' },
+  { name: 'Rihanna',           img: 'https://files.manuscdn.com/user_upload_by_module/session_file/310519663634713668/qlpUOPKPhabMbwgc.jpg' },
+  { name: 'Maluma',            img: 'https://files.manuscdn.com/user_upload_by_module/session_file/310519663634713668/jRcgoEounqGhLsfQ.jpg' },
+  { name: 'Madonna',           img: 'https://files.manuscdn.com/user_upload_by_module/session_file/310519663634713668/BRtEhHCmehqDWnqX.jpg' },
+  { name: 'Bad Bunny',         img: 'https://files.manuscdn.com/user_upload_by_module/session_file/310519663634713668/ReiZWaqIkABtUyuv.jpg' },
+  { name: 'Zendaya',           img: 'https://files.manuscdn.com/user_upload_by_module/session_file/310519663634713668/mabXNcRjpxnqokLb.jpg' },
+  { name: 'Elon Musk',         img: 'https://files.manuscdn.com/user_upload_by_module/session_file/310519663634713668/BiRrAoMBmldXKeJH.jpg' }
+];
+
+function initMysteryBox() {
+  const grid = document.getElementById('mysteryGrid');
+  if (grid.innerHTML !== '') return;
+  mysteryCelebs.forEach((celeb, i) => {
+    const box = document.createElement('div');
+    box.className = 'mystery-box';
+    box.innerHTML = '<div class="mystery-box-content"><div class="mystery-box-icon">' + (i + 1) + '</div></div>';
+    box.onclick = () => openMysteryModal(celeb.img, celeb.name, i + 1);
+    grid.appendChild(box);
+  });
+}
+
+function openMysteryModal(src, name, num) {
+  document.getElementById('imgModalImg').src = src;
+  document.getElementById('imgModalLabel').textContent = name;
+  document.getElementById('imgModalNum').textContent = num;
+  document.getElementById('imgModalOverlay').classList.add('open');
+}
+
+/* ===== GRAMMAR PRACTICE INTERNAL NAVIGATION ===== */
+function goGPPage(page) {
+  document.getElementById('gpPage1').classList.toggle('active', page === 1);
+  document.getElementById('gpPage2').classList.toggle('active', page === 2);
+  if (page === 2) initRobertoWorld();
+}
+
+/* ===== GRAMMAR VQ TOGGLE ===== */
+function toggleVQ(el) {
+  const ans = el.querySelector('.grammar-vq-answer');
+  if (ans) ans.classList.toggle('visible');
+}
+
+/* ===== VOCAB INTERNAL NAVIGATION ===== */
+function goVocabPage(page) {
+  document.getElementById('vocabPage1').style.display = page === 1 ? 'flex' : 'none';
+  document.getElementById('vocabPage2').style.display = page === 2 ? 'flex' : 'none';
+  const ind = document.getElementById('vocabPageIndicator');
+  if (ind) ind.textContent = page === 1 ? 'Words 1\u20135' : 'Words 6\u20139';
+}
+
+/* ===== MODAL PARA BLOCK 2 ===== */
+function openImgModal(src, name, label, num) {
+  const overlay = document.getElementById('imgModalOverlay');
+  document.getElementById('imgModalImg').src = src;
+  document.getElementById('imgModalLabel').textContent = name + ' / ' + label;
+  document.getElementById('imgModalNum').textContent = num;
+  overlay.classList.add('open');
+}
+function closeImgModal() {
+  document.getElementById('imgModalOverlay').classList.remove('open');
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeImgModal(); });
+
+buildNav();
+updateNav();
+</script>
+
+<!-- MODAL OVERLAY -->
+<div class="img-modal-overlay" id="imgModalOverlay" onclick="closeImgModal()">
+  <div class="img-modal-box" onclick="event.stopPropagation()">
+    <div class="img-modal-num" id="imgModalNum"></div>
+    <button class="img-modal-close" onclick="closeImgModal()">&#x2715;</button>
+    <img class="img-modal-img" id="imgModalImg" src="" alt="">
+    <div class="img-modal-label" id="imgModalLabel"></div>
+  </div>
+</div>
+</body>
+</html>
